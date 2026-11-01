@@ -1,6 +1,8 @@
 # Local dev server that disables caching, so edited ES modules load on every reload
 import http.server, sys
 
+import utils.transport
+import utils.session
 class NoCache(http.server.SimpleHTTPRequestHandler):
     def end_headers(self):
         self.send_header('Cache-Control', 'no-store')
